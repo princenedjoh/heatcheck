@@ -4,7 +4,7 @@
 
 <p align="center">Find out why your Mac is hot, slow, or switching itself off, in plain language.</p>
 
-<p align="center"><img src="docs/screenshots/overview.png" width="860" alt="Heatcheck overview: the right fan isn't spinning, the CPU is throttled and the charger is limited to 60 W"></p>
+<p align="center"><img src="docs/screenshots/overview.png" width="860" alt="Heatcheck overview: the right fan isn't spinning and the charger is limited to 60 W of its 87 W"></p>
 
 Most system monitors show you numbers. Heatcheck tells you what they mean. It reads your Mac's fans, temperatures, charger, battery and power log, then explains what's wrong and what to do about it, cheapest fix first.
 
@@ -45,7 +45,7 @@ Requires macOS 14 Sonoma or later.
 
 ## Install
 
-1. Download `Heatcheck.zip` from the [latest release](../../releases/latest) and unzip it.
+1. Download `Heatcheck-0.1.0.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Move **Heatcheck.app** to Applications.
 3. The app isn't notarized (that needs a paid Apple developer account), so the first time, **right-click it → Open → Open**. Or run:
    ```sh
@@ -69,7 +69,7 @@ The build runs at low priority so it doesn't heat up a Mac that's already strugg
 
 - **Read-only.** Heatcheck never changes a setting, never controls the fans and never writes outside its own folder. Buttons like "Open Battery Settings" just open System Settings.
 - **Local.** No network access, no analytics. History is a CSV file in `~/Library/Application Support/Heatcheck/`.
-- **Light.** It uses about 1% CPU. Live pages update every 5 seconds, and history is saved every 30 seconds. The power log is read only at launch, because reading it is expensive.
+- **Light.** About 1% CPU in the background, a few percent while the Activity page is open. Live pages update every 5 seconds, and history is saved every 30 seconds. The power log is read only at launch, because reading it is expensive.
 
 ## How it reads your Mac
 

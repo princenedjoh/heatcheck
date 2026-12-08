@@ -38,6 +38,7 @@ cat > $APP/Contents/Info.plist <<PLIST
   <key>NSHumanReadableCopyright</key><string>MIT License. Read-only: never changes settings, fans or files.</string>
 </dict></plist>
 PLIST
+xattr -cr $APP
 codesign --force --sign - $APP
 [[ -n $NO_INSTALL ]] && { echo "Built $APP"; exit 0; }
 mkdir -p ~/Applications
