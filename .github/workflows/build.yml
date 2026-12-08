@@ -10,6 +10,9 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
       - name: Build universal app (Intel + Apple Silicon)
         run: NO_INSTALL=1 UNIVERSAL=1 ./scripts/bundle.sh
       - name: Check both architectures are present
