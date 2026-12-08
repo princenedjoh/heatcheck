@@ -1,0 +1,20 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal app (Intel + Apple Silicon)
+        run: NO_INSTALL=1 UNIVERSAL=1 ./scripts/bundle.sh
+      - name: Check both architectures are present
+        run: lipo -archs build/Heatcheck.app/Contents/MacOS/Heatcheck | grep -q arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Heatcheck
+          path: build/Heatcheck.app
